@@ -12,3 +12,9 @@ class Coffee(pg.sprite.Sprite):
 
         self.rect = self.image.get_rect()
         self.rect.center = (SCREEN_WIDTH//2, SCREEN_HEIGHT//2)
+
+    def update(self):
+        
+
+        if self.rect.right <= 0: #going off-screen
+            self.kill() #cleaning up resources

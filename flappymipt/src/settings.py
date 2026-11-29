@@ -30,10 +30,20 @@ GAP = 50 #indentation from the edge of the screen where mobs are created
 
 PROF_SPEED = 5
 
-PROF_MIN_SPAWN_TIME = 2000 #2 sec
-PROF_MAX_SPAWN_TIME = 4000 #5 sec
-PROF_DELAY_SPAWN_TIME = 3000 #3 sec
+PROF_PROB = 77
+
+##### COFFEES SETTINGS #####
+COFFEES_IMAGE = "flappymipt/src/assets/..."
+
+COFFEE_PROB = 23
 
 
 ##### BOTTLES SETTINGS #####
 BOTTLES_IMAGE = "flappymipt/src/assets/..."
+
+
+##### MOBS SETTINGS #####
+MOBS_MIN_SPAWN_TIME = 2000 #2 sec
+MOBS_MAX_SPAWN_TIME = 4000 #5 sec
+MOBS_DELAY_SPAWN_TIME = 3000 #3 sec
+
