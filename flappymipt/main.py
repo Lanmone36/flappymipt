@@ -1,14 +1,16 @@
 import pygame as pg
-from random import randint
+from random import randint, choices
 
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_CAPTION, SCREEN_BACKGROUND
 from src.settings import FPS
-from src.settings import PROF_MIN_SPAWN_TIME, PROF_MAX_SPAWN_TIME, PROF_DELAY_SPAWN_TIME
+from src.settings import MOBS_MIN_SPAWN_TIME, MOBS_MAX_SPAWN_TIME, MOBS_DELAY_SPAWN_TIME
+from src.settings import PROF_PROB, COFFEE_PROB
 
 from src.timer import Timer
 
 from src.sprites.stird import Stird
 from src.sprites.professor import Professor
+from src.sprites.coffee import Coffee
 
 
 ##### MAIN #####
@@ -26,12 +28,17 @@ def main():
     ##### SPRITES #####
     sprites = pg.sprite.Group()
     professors = pg.sprite.Group() #it's needed to handle collisions with professors!
+    coffees = pg.sprite.Group() #it's needed to handle collisions with coffes!
+
+    mobs = [Professor, Coffee]
+    groups = [professors, coffees]
+    weights = [PROF_PROB, COFFEE_PROB]
 
     stird = Stird()
     sprites.add(stird)
 
-    prof_spawn_timer = Timer()
-    prof_spawn_timer.start(randint(PROF_MAX_SPAWN_TIME - PROF_DELAY_SPAWN_TIME, PROF_MAX_SPAWN_TIME))
+    mobs_spawn_timer = Timer()
+    mobs_spawn_timer.start(randint(MOBS_MAX_SPAWN_TIME - MOBS_DELAY_SPAWN_TIME, MOBS_MAX_SPAWN_TIME))
 
     run = True
     while run:
@@ -47,12 +54,14 @@ def main():
                 stird.flap()
 
         ##### UPDATING #####
-        if prof_spawn_timer.ready(): #spawning professors
-            prof = Professor()
-            sprites.add(prof)
-            professors.add(prof)
+        if mobs_spawn_timer.ready(): #spawning timer
+            mob_ind = choices(range(len(mobs)), weights=weights, k=1)[0] #
+            mob = mobs[mob_ind]()
+
+            sprites.add(mob)
+            groups[mob_ind].add(mob)
         
-            prof_spawn_timer.start(randint(PROF_MIN_SPAWN_TIME, PROF_MAX_SPAWN_TIME))
+            mobs_spawn_timer.start(randint(MOBS_MIN_SPAWN_TIME, MOBS_MAX_SPAWN_TIME))
         
         sprites.update()
 
