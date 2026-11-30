@@ -16,6 +16,8 @@ FLAP_SPEED = -9 #initial takeoff speed
 INIT_SPEED = 0
 MAX_SPEED = 12 #maximum drop velocity
 
+MAX_HP = 100
+
 STIRD_IMAGE = "flappymipt/src/assets/..."
 
 
@@ -47,3 +49,11 @@ MOBS_MIN_SPAWN_TIME = 2000 #2 sec
 MOBS_MAX_SPAWN_TIME = 4000 #5 sec
 MOBS_DELAY_SPAWN_TIME = 3000 #3 sec
 
+
+##### HEALTHBAR SETTINGS #####
+HB_BG_COLOR = (200, 40, 40)
+HB_FG_COLOR = (40, 200, 40)
+
+HB_WIDTH = 270
+HB_HEIGHT = 25
+HB_INIT_POS = (SCREEN_WIDTH - (HB_WIDTH*12)//10, (SCREEN_HEIGHT*9)//10)
