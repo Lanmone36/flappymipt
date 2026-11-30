@@ -5,8 +5,10 @@ from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_CAPTION, SCREEN_BAC
 from src.settings import FPS
 from src.settings import MOBS_MIN_SPAWN_TIME, MOBS_MAX_SPAWN_TIME, MOBS_DELAY_SPAWN_TIME
 from src.settings import PROF_PROB, COFFEE_PROB
+from src.settings import MAX_HP
 
 from src.timer import Timer
+from src.healthbar import Healthbar
 
 from src.sprites.stird import Stird
 from src.sprites.professor import Professor
@@ -24,6 +26,7 @@ def main():
     background = pg.transform.scale(bg_raw, (SCREEN_WIDTH, SCREEN_HEIGHT))
 
     clock = pg.time.Clock()
+    hb = Healthbar(MAX_HP)
 
     ##### SPRITES #####
     sprites = pg.sprite.Group()
@@ -65,12 +68,13 @@ def main():
         
         sprites.update()
 
-        if pg.sprite.spritecollide(stird, professors, False):
-            print("Touching prof!")
+        if pg.sprite.spritecollide(stird, professors, dokill=False):
+            stird.damage(15)
 
         ##### DRAWING #####
         screen.blit(background, (0, 0))
         sprites.draw(screen)
+        hb.draw(screen, stird.get_hp())
         pg.display.flip()
 
         clock.tick(FPS)
