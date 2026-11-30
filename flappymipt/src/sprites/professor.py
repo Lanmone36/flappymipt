@@ -1,6 +1,6 @@
 import pygame as pg
 from random import randint
-from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT
+from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, PROF_SPEED, PROF_DAMAGE
 
 #добавить PROF_SPEED, указать постоянную скорость мобов.
 #добавить GAP, чтобы не было рандомных чисел (19 строка)
@@ -18,10 +18,14 @@ class Professor(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.bottomleft = (SCREEN_WIDTH+50,randint(self.rect.height,SCREEN_HEIGHT))
 
-        self.speed = randint(5,12)
+        self.speed = PROF_SPEED
+        self.damage = PROF_DAMAGE
 
     def update(self):
         self.rect.x -= self.speed
 
         if self.rect.right <= 0: #going off-screen
             self.kill() #cleaning up resources
+
+    def get_damage(self):
+        return self.damage

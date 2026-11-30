@@ -68,8 +68,9 @@ def main():
         
         sprites.update()
 
-        if pg.sprite.spritecollide(stird, professors, dokill=False):
-            stird.damage(15)
+        for prof in pg.sprite.spritecollide(stird, professors, dokill=False):
+            stird.damage(prof.get_damage())
+
 
         ##### DRAWING #####
         screen.blit(background, (0, 0))
