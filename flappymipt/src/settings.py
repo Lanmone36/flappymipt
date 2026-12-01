@@ -31,7 +31,6 @@ PROFESSORS_IMAGES = [
 GAP = 50 #indentation from the edge of the screen where mobs are created
 
 PROF_SPEED = 5
-PROF_DAMAGE = 10
 PROF_PROB = 77
 
 ##### COFFEES SETTINGS #####

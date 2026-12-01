@@ -20,4 +20,4 @@ class Coffee(pg.sprite.Sprite):
         self.rect.x -= self.speed
 
         if self.rect.right <= 0: #going off-screen
-            self.kill() #cleaning up resources
+            self.kill() #cleaning up resourcesg
