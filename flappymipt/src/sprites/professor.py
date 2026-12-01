@@ -1,13 +1,13 @@
 import pygame as pg
 from random import randint
-from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, PROF_SPEED, MOBS_X_GAP
+from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, PROF_SPEED, MOBS_X_GAP, PROF_VISOTA, PROF_SHIRINA
 
 class Professor(pg.sprite.Sprite):
     def __init__(self, img_path, damage):
         super().__init__()
         
         raw_image = pg.image.load(img_path).convert_alpha()
-        self.image = pg.transform.scale(raw_image, (50, 50))
+        self.image = pg.transform.scale(raw_image, (PROF_VISOTA, PROF_SHIRINA))
         #self.image = pg.Surface((30, 30))
         #self.image.fill((255, 0, 0))
 
