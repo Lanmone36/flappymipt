@@ -58,11 +58,11 @@ MOBS_MAX_SPAWN_TIME = 4000 #5 sec
 MOBS_DELAY_SPAWN_TIME = 3000 #3 sec
 
 MOBS_X_GAP = 50 #indentation from the edge of the screen where mobs are created
-SPEED_FAST_BOOST = 10
+SPEED_FAST_BOOST = 7
 SPEED_SLOW_BOOST = -4
 
-FAST_BOOST_TIME = 3000 #3 sec
-SLOW_BOOST_TIME = 2000 #2 sec
+FAST_BOOST_TIME = 5000 #3 sec
+SLOW_BOOST_TIME = 3000 #2 sec
 
 ##### HEALTHBAR SETTINGS #####
 HB_BG_COLOR = (200, 40, 40)
