@@ -1,7 +1,8 @@
 import pygame as pg
-
+from random import randint
 
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT
+
 
 class Coffee(pg.sprite.Sprite):
     def __init__(self):
@@ -11,10 +12,12 @@ class Coffee(pg.sprite.Sprite):
         self.image.fill((139, 69, 19))
 
         self.rect = self.image.get_rect()
-        self.rect.center = (SCREEN_WIDTH//4, SCREEN_HEIGHT//2)
+        self.rect.left = SCREEN_WIDTH + 50
+        self.rect.top = randint(0, SCREEN_HEIGHT - self.rect.height)
+        self.speed = 5
 
     def update(self):
-        
+        self.rect.x -= self.speed
 
         if self.rect.right <= 0: #going off-screen
             self.kill() #cleaning up resources
