@@ -2,6 +2,7 @@ import pygame as pg
 from random import randint
 
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT
+from src.settings import MOBS_X_GAP
 
 
 class Coffee(pg.sprite.Sprite):
@@ -12,7 +13,7 @@ class Coffee(pg.sprite.Sprite):
         self.image.fill((139, 69, 19))
 
         self.rect = self.image.get_rect()
-        self.rect.left = SCREEN_WIDTH + 50
+        self.rect.left = SCREEN_WIDTH + MOBS_X_GAP
         self.rect.top = randint(0, SCREEN_HEIGHT - self.rect.height)
         self.speed = 5
 

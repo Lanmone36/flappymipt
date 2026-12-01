@@ -1,10 +1,11 @@
 import pygame as pg
-from random import randint, choices
+from random import randint, choices, choice
 
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_CAPTION, SCREEN_BACKGROUND
 from src.settings import FPS
 from src.settings import MOBS_MIN_SPAWN_TIME, MOBS_MAX_SPAWN_TIME, MOBS_DELAY_SPAWN_TIME
 from src.settings import PROF_PROB, COFFEE_PROB
+from src.settings import PROFS_TYPES
 from src.settings import MAX_HP
 
 from src.timer import Timer
@@ -59,7 +60,11 @@ def main():
         ##### UPDATING #####
         if mobs_spawn_timer.ready(): #spawning timer
             mob_ind = choices(range(len(mobs)), weights=weights, k=1)[0] #
-            mob = mobs[mob_ind]()
+
+            if mobs[mob_ind] is Professor:
+                mob = mobs[mob_ind](*choice(PROFS_TYPES))
+            else:
+                mob = mobs[mob_ind]()
 
             sprites.add(mob)
             groups[mob_ind].add(mob)

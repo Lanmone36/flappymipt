@@ -18,23 +18,24 @@ MAX_SPEED = 12 #maximum drop velocity
 
 MAX_HP = 100
 
-STIRD_IMAGE = "flappymipt/src/assets/..."
+STIRD_IMAGE = "flappymipt/src/assets/stird.png"
 
 
 ##### PROFESSORS SETTINGS #####
-PROFESSORS_IMAGES = [
-    "flappymipt/src/assets/...",
-    "flappymipt/src/assets/...",
-    "flappymipt/src/assets/..."
+PROFS_IMAGES = [
+    "flappymipt/src/assets/ebalo1.png",
+    "flappymipt/src/assets/ebalo2.png",
+    "flappymipt/src/assets/ebalo3.png"
     ]
+PROFS_DAMAGES = [5, 10, 15]
 
-GAP = 50 #indentation from the edge of the screen where mobs are created
+PROFS_TYPES = list(zip(PROFS_IMAGES, PROFS_DAMAGES))
 
 PROF_SPEED = 5
 PROF_PROB = 77
 
 ##### COFFEES SETTINGS #####
-COFFEES_IMAGE = "flappymipt/src/assets/..."
+COFFEES_IMAGE = "flappymipt/src/assets/coffee.png"
 
 COFFEE_PROB = 23
 
@@ -52,6 +53,7 @@ MOBS_MIN_SPAWN_TIME = 2000 #2 sec
 MOBS_MAX_SPAWN_TIME = 4000 #5 sec
 MOBS_DELAY_SPAWN_TIME = 3000 #3 sec
 
+MOBS_X_GAP = 50 #indentation from the edge of the screen where mobs are created
 
 ##### HEALTHBAR SETTINGS #####
 HB_BG_COLOR = (200, 40, 40)
