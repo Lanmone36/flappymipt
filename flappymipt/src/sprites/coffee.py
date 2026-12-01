@@ -11,7 +11,7 @@ class Coffee(pg.sprite.Sprite):
         self.image.fill((139, 69, 19))
 
         self.rect = self.image.get_rect()
-        self.rect.center = (SCREEN_WIDTH//2, SCREEN_HEIGHT//2)
+        self.rect.center = (SCREEN_WIDTH//4, SCREEN_HEIGHT//2)
 
     def update(self):
         
