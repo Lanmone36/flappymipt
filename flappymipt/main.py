@@ -8,7 +8,7 @@ from src.settings import PROF_PROB, COFFEE_PROB
 from src.settings import PROFS_TYPES
 from src.settings import MAX_HP
 
-from src.settings import SPEED_FAST_BOOST, SPEED_SLOW_BOOST
+from src.settings import SPEED_FAST_BOOST, SPEED_SLOW_BOOST, FAST_BOOST_TIME, SLOW_BOOST_TIME
 
 from src.timer import Timer
 from src.healthbar import Healthbar
@@ -51,6 +51,9 @@ def main():
     mobs_spawn_timer = Timer()
     mobs_spawn_timer.start(randint(MOBS_MAX_SPAWN_TIME - MOBS_DELAY_SPAWN_TIME, MOBS_MAX_SPAWN_TIME))
 
+    speed_boost_timer = Timer()
+    speed_boost = 0
+
     run = True
     while run:
         for e in pg.event.get():
@@ -73,6 +76,12 @@ def main():
             else:
                 mob = mobs[mob_ind]()
 
+            if speed_boost != 0:
+                if speed_boost_timer.ready():
+                    speed_boost = 0
+                else:
+                    mob.set_speed_boost(speed_boost)
+
             sprites.add(mob)
             groups[mob_ind].add(mob)
         
@@ -90,6 +99,11 @@ def main():
 
         if pg.sprite.spritecollide(stird, coffees, dokill=True):
             stird.heal(15)
+            for sprite in sprites:
+                if sprite != stird:
+                    sprite.set_speed_boost(SPEED_FAST_BOOST)
+            speed_boost_timer.start(FAST_BOOST_TIME)
+            speed_boost = SPEED_FAST_BOOST
 
 
         ##### DRAWING #####

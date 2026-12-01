@@ -17,7 +17,7 @@ class Professor(pg.sprite.Sprite):
         self.speed = PROF_SPEED
         self.damage = damage
         self.has_hit = False
-        self.speed_boost
+        self.speed_boost = 0
 
     def update(self):
         self.rect.x -= self.speed
