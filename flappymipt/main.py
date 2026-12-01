@@ -68,8 +68,14 @@ def main():
         
         sprites.update()
 
-        for prof in pg.sprite.spritecollide(stird, professors, dokill=False):
+        for prof in pg.sprite.spritecollide(stird, professors, dokill=True):
             stird.damage(prof.get_damage())
+            
+            if stird.get_hp() == 0:
+                run = False
+
+        if pg.sprite.spritecollide(stird, coffees, dokill=True):
+            stird.heal(15)
 
 
         ##### DRAWING #####

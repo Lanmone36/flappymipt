@@ -27,6 +27,8 @@ class Stird(pg.sprite.Sprite):
     
     def damage(self, val):
         self.hp = max(0, self.hp-val)
+    def heal(self, val):
+        self.hp = min(MAX_HP, self.hp+val)
 
     def flap(self):
         self.speed = FLAP_SPEED
