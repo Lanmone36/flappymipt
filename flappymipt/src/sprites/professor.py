@@ -1,9 +1,8 @@
 import pygame as pg
 from random import randint
-from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, PROF_SPEED,  GAP
+from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, PROF_SPEED, MOBS_X_GAP
 
 class Professor(pg.sprite.Sprite):
-
     def __init__(self, img_path, damage):
         super().__init__()
         
@@ -13,7 +12,7 @@ class Professor(pg.sprite.Sprite):
         #self.image.fill((255, 0, 0))
 
         self.rect = self.image.get_rect()
-        self.rect.bottomleft = (SCREEN_WIDTH+GAP,randint(self.rect.height,SCREEN_HEIGHT))
+        self.rect.bottomleft = (SCREEN_WIDTH+MOBS_X_GAP,randint(self.rect.height,SCREEN_HEIGHT))
 
         self.speed = PROF_SPEED
         self.damage = damage
