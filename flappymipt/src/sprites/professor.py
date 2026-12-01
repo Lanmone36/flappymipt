@@ -1,6 +1,6 @@
 import pygame as pg
 from random import randint
-from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, PROF_SPEED, PROF_DAMAGE
+from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, PROF_SPEED, PROF_DAMAGE, GAP
 
 #добавить PROF_SPEED, указать постоянную скорость мобов.
 #добавить GAP, чтобы не было рандомных чисел (19 строка)
@@ -16,10 +16,11 @@ class Professor(pg.sprite.Sprite):
         self.image.fill((255, 0, 0))
 
         self.rect = self.image.get_rect()
-        self.rect.bottomleft = (SCREEN_WIDTH+50,randint(self.rect.height,SCREEN_HEIGHT))
+        self.rect.bottomleft = (SCREEN_WIDTH+GAP,randint(self.rect.height,SCREEN_HEIGHT))
 
         self.speed = PROF_SPEED
         self.damage = PROF_DAMAGE
+        self.has_hit = False
 
     def update(self):
         self.rect.x -= self.speed
