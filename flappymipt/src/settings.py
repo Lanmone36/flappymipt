@@ -19,6 +19,7 @@ MAX_SPEED = 12 #maximum drop velocity
 MAX_HP = 100
 
 STIRD_IMAGE = "flappymipt/src/assets/stird.png"
+STIRD_SCALE = (60, 60)
 
 
 ##### PROFESSORS SETTINGS #####
@@ -56,6 +57,7 @@ MOBS_MAX_SPAWN_TIME = 4000 #5 sec
 MOBS_DELAY_SPAWN_TIME = 3000 #3 sec
 
 MOBS_X_GAP = 50 #indentation from the edge of the screen where mobs are created
+SPEED_BOOST = 4
 
 ##### HEALTHBAR SETTINGS #####
 HB_BG_COLOR = (200, 40, 40)
