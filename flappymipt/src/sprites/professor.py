@@ -2,9 +2,6 @@ import pygame as pg
 from random import randint
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, PROF_SPEED, PROF_DAMAGE
 
-#добавить PROF_SPEED, указать постоянную скорость мобов.
-#добавить GAP, чтобы не было рандомных чисел (19 строка)
-
 class Professor(pg.sprite.Sprite):
 
     def __init__(self):
