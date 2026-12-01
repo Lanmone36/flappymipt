@@ -17,12 +17,20 @@ class Professor(pg.sprite.Sprite):
         self.speed = PROF_SPEED
         self.damage = damage
         self.has_hit = False
+        self.speed_boost
 
     def update(self):
         self.rect.x -= self.speed
 
         if self.rect.right <= 0: #going off-screen
             self.kill() #cleaning up resources
+
+    def speed_update(self):
+        self.speed = PROF_SPEED + self.speed_boost
+
+    def set_speed_boost(self, boost):
+        self.speed_boost = boost
+        self.speed_update()
 
     def get_damage(self):
         return self.damage

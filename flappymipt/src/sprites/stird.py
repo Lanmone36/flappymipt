@@ -1,7 +1,7 @@
 import pygame as pg
-from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT
+from src.settings import SCREEN_HEIGHT
 from src.settings import INIT_POS, GRAVITY_BOOST, FLAP_SPEED, MAX_SPEED, INIT_SPEED
-from src.settings import MAX_HP
+from src.settings import MAX_HP, STIRD_IMAGE, STIRD_SCALE
 
 
 class Stird(pg.sprite.Sprite):
@@ -9,10 +9,8 @@ class Stird(pg.sprite.Sprite):
     def __init__(self):
         super().__init__()
 
-        #raw_image = pg.image.load("assets/player.png").convert_alpha()
-        #self.image = pg.transform.scale(raw_image, (50, 50))
-        self.image = pg.Surface((40, 40))
-        self.image.fill((0, 0, 255))
+        raw_image = pg.image.load(STIRD_IMAGE).convert_alpha()
+        self.image = pg.transform.scale(raw_image, STIRD_SCALE)
 
         self.rect = self.image.get_rect()
         self.rect.center = INIT_POS

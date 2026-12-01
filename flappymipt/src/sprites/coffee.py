@@ -26,3 +26,10 @@ class Coffee(pg.sprite.Sprite):
 
         if self.rect.right <= 0: #going off-screen
             self.kill() #cleaning up resourcesg
+
+    def speed_update(self):
+        self.speed = COFFEE_SPEED + self.speed_boost
+    
+    def set_speed_boost(self, boost):
+        self.speed_boost = boost
+        self.speed_update()
