@@ -8,6 +8,8 @@ from src.settings import PROF_PROB, COFFEE_PROB
 from src.settings import PROFS_TYPES
 from src.settings import MAX_HP
 
+from src.settings import SPEED_FAST_BOOST, SPEED_SLOW_BOOST
+
 from src.timer import Timer
 from src.healthbar import Healthbar
 
