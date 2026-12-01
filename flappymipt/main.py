@@ -26,6 +26,11 @@ def main():
     bg_raw = pg.image.load(SCREEN_BACKGROUND).convert()
     background = pg.transform.scale(bg_raw, (SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    dark_theme = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    dark_theme.fill((145, 145, 145))
+
+    background.blit(dark_theme, (0, 0), special_flags=pg.BLEND_MULT)
+
     clock = pg.time.Clock()
     hb = Healthbar(MAX_HP)
 
