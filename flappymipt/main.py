@@ -69,7 +69,11 @@ def main():
         sprites.update()
 
         for prof in pg.sprite.spritecollide(stird, professors, dokill=False):
-            stird.damage(prof.get_damage())
+            if prof.has_hit == False:
+                stird.damage(prof.get_damage())
+                prof.has_hit = True
+            
+
 
 
         ##### DRAWING #####
