@@ -38,7 +38,8 @@ PROF_PROB = 77
 COFFEES_IMAGE = "flappymipt/src/assets/coffee.png"
 
 COFFEE_PROB = 23
-
+COFFEE_SPEED = 5
+COFFEE_SCALE = (25, 40)
 
 ##### BOTTLES SETTINGS #####
 BOTTLES_IMAGE = "flappymipt/src/assets/..."

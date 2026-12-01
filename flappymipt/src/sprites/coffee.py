@@ -3,7 +3,7 @@ from random import randint
 
 
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT
-from src.settings import MOBS_X_GAP, COFFEES_IMAGE
+from src.settings import MOBS_X_GAP, COFFEES_IMAGE, COFFEE_SCALE, COFFEE_SPEED
 
 
 class Coffee(pg.sprite.Sprite):
@@ -11,7 +11,7 @@ class Coffee(pg.sprite.Sprite):
         super().__init__()
 
         raw_image = pg.image.load(COFFEES_IMAGE).convert_alpha()
-        self.image = pg.transform.scale(raw_image, (25, 40))
+        self.image = pg.transform.scale(raw_image, COFFEE_SCALE)
         #self.image = pg.Surface((30, 30))
         #self.image.fill((255, 0, 0))
         
@@ -19,7 +19,7 @@ class Coffee(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.left = SCREEN_WIDTH + MOBS_X_GAP
         self.rect.top = randint(0, SCREEN_HEIGHT - self.rect.height)
-        self.speed = 5
+        self.speed = COFFEE_SPEED
 
     def update(self):
         self.rect.x -= self.speed
