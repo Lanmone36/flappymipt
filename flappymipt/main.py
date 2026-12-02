@@ -102,13 +102,16 @@ def main():
             if stird.get_hp() == 0:
                 run = False
 
-        if pg.sprite.spritecollide(stird, coffees, dokill=True):
+        if pg.sprite.spritecollide(stird, coffees, True, pg.sprite.collide_mask):
             stird.heal(15)
             for sprite in sprites:
                 if sprite != stird:
                     sprite.set_speed_boost(SPEED_FAST_BOOST)
             speed_boost_timer.start(FAST_BOOST_TIME)
             speed_boost = SPEED_FAST_BOOST
+
+        if pg.sprite.spritecollide(stird, bottles, dokill=False):
+            run = False
 
 
         ##### DRAWING #####
