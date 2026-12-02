@@ -24,9 +24,9 @@ STIRD_SCALE = (60, 60)
 
 ##### PROFESSORS SETTINGS #####
 PROFS_IMAGES = [
-    "flappymipt/src/assets/ebalo1.png",
-    "flappymipt/src/assets/ebalo2.png",
-    "flappymipt/src/assets/ebalo3.png"
+    "flappymipt/src/assets/prof1.png",
+    "flappymipt/src/assets/prof2.png",
+    "flappymipt/src/assets/prof3.png"
     ]
 PROFS_DAMAGES = [5, 10, 15]
 
