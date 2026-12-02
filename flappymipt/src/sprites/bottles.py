@@ -15,4 +15,6 @@ class Bottle(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
 
     def update(self):
-        pass
+
+        if self.rect.right <= 0: #going off-screen
+            self.kill() #cleaning up resources

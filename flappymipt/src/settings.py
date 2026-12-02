@@ -16,24 +16,58 @@ FLAP_SPEED = -9 #initial takeoff speed
 INIT_SPEED = 0
 MAX_SPEED = 12 #maximum drop velocity
 
-STIRD_IMAGE = "flappymipt/src/assets/..."
+MAX_HP = 100
+
+STIRD_IMAGE = "flappymipt/src/assets/stird.png"
+STIRD_SCALE = (60, 60)
 
 
 ##### PROFESSORS SETTINGS #####
-PROFESSORS_IMAGES = [
-    "flappymipt/src/assets/...",
-    "flappymipt/src/assets/...",
-    "flappymipt/src/assets/..."
+PROFS_IMAGES = [
+    "flappymipt/src/assets/prof1.png",
+    "flappymipt/src/assets/prof2.png",
+    "flappymipt/src/assets/prof3.png"
     ]
+PROFS_DAMAGES = [5, 10, 15]
 
-GAP = 50 #indentation from the edge of the screen where mobs are created
+PROFS_TYPES = list(zip(PROFS_IMAGES, PROFS_DAMAGES))
 
 PROF_SPEED = 5
+PROF_VISOTA = 70
+PROF_SHIRINA = 70
+PROF_PROB = 50
 
-PROF_MIN_SPAWN_TIME = 2000 #2 sec
-PROF_MAX_SPAWN_TIME = 4000 #5 sec
-PROF_DELAY_SPAWN_TIME = 3000 #3 sec
+##### COFFEES SETTINGS #####
+COFFEES_IMAGE = "flappymipt/src/assets/coffee.png"
 
+COFFEE_PROB = 50
+COFFEE_SPEED = 5
+COFFEE_SCALE = (25, 40)
 
 ##### BOTTLES SETTINGS #####
 BOTTLES_IMAGE = "flappymipt/src/assets/..."
+
+BOTTLES_WIDTH = 50
+MAX_BOTTLES_HEIGHT = 100
+MIN_BOTTLE_HEIGHT = 80
+
+
+##### MOBS SETTINGS #####
+MOBS_MIN_SPAWN_TIME = 2000 #2 sec
+MOBS_MAX_SPAWN_TIME = 4000 #5 sec
+MOBS_DELAY_SPAWN_TIME = 3000 #3 sec
+
+MOBS_X_GAP = 50 #indentation from the edge of the screen where mobs are created
+SPEED_FAST_BOOST = 7
+SPEED_SLOW_BOOST = -4
+
+FAST_BOOST_TIME = 5000 #3 sec
+SLOW_BOOST_TIME = 3000 #2 sec
+
+##### HEALTHBAR SETTINGS #####
+HB_BG_COLOR = (200, 40, 40)
+HB_FG_COLOR = (40, 200, 40)
+
+HB_WIDTH = 270
+HB_HEIGHT = 25
+HB_INIT_POS = (SCREEN_WIDTH - (HB_WIDTH*12)//10, (SCREEN_HEIGHT*9)//10)

@@ -1,14 +1,21 @@
 import pygame as pg
-from random import randint
+from random import randint, choices, choice
 
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_CAPTION, SCREEN_BACKGROUND
 from src.settings import FPS
-from src.settings import PROF_MIN_SPAWN_TIME, PROF_MAX_SPAWN_TIME, PROF_DELAY_SPAWN_TIME
+from src.settings import MOBS_MIN_SPAWN_TIME, MOBS_MAX_SPAWN_TIME, MOBS_DELAY_SPAWN_TIME
+from src.settings import PROF_PROB, COFFEE_PROB
+from src.settings import PROFS_TYPES
+from src.settings import MAX_HP
+
+from src.settings import SPEED_FAST_BOOST, SPEED_SLOW_BOOST, FAST_BOOST_TIME, SLOW_BOOST_TIME
 
 from src.timer import Timer
+from src.healthbar import Healthbar
 
 from src.sprites.stird import Stird
 from src.sprites.professor import Professor
+from src.sprites.coffee import Coffee
 
 
 ##### MAIN #####
@@ -21,17 +28,31 @@ def main():
     bg_raw = pg.image.load(SCREEN_BACKGROUND).convert()
     background = pg.transform.scale(bg_raw, (SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    dark_theme = pg.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+    dark_theme.fill((145, 145, 145))
+
+    background.blit(dark_theme, (0, 0), special_flags=pg.BLEND_MULT)
+
     clock = pg.time.Clock()
+    hb = Healthbar(MAX_HP)
 
     ##### SPRITES #####
     sprites = pg.sprite.Group()
     professors = pg.sprite.Group() #it's needed to handle collisions with professors!
+    coffees = pg.sprite.Group() #it's needed to handle collisions with coffes!
+
+    mobs = [Professor, Coffee]
+    groups = [professors, coffees]
+    weights = [PROF_PROB, COFFEE_PROB]
 
     stird = Stird()
     sprites.add(stird)
 
-    prof_spawn_timer = Timer()
-    prof_spawn_timer.start(randint(PROF_MAX_SPAWN_TIME - PROF_DELAY_SPAWN_TIME, PROF_MAX_SPAWN_TIME))
+    mobs_spawn_timer = Timer()
+    mobs_spawn_timer.start(randint(MOBS_MAX_SPAWN_TIME - MOBS_DELAY_SPAWN_TIME, MOBS_MAX_SPAWN_TIME))
+
+    speed_boost_timer = Timer()
+    speed_boost = 0
 
     run = True
     while run:
@@ -47,21 +68,49 @@ def main():
                 stird.flap()
 
         ##### UPDATING #####
-        if prof_spawn_timer.ready(): #spawning professors
-            prof = Professor()
-            sprites.add(prof)
-            professors.add(prof)
+        if mobs_spawn_timer.ready(): #spawning timer
+            mob_ind = choices(range(len(mobs)), weights=weights, k=1)[0] #
+
+            if mobs[mob_ind] is Professor:
+                mob = mobs[mob_ind](*choice(PROFS_TYPES))
+            else:
+                mob = mobs[mob_ind]()
+            mob.set_speed_boost(speed_boost)
+
+            sprites.add(mob)
+            groups[mob_ind].add(mob)
         
-            prof_spawn_timer.start(randint(PROF_MIN_SPAWN_TIME, PROF_MAX_SPAWN_TIME))
+            mobs_spawn_timer.start(randint(MOBS_MIN_SPAWN_TIME, MOBS_MAX_SPAWN_TIME))
+
+        if speed_boost_timer.ready():
+            speed_boost = 0
+            for sprite in sprites:
+                if sprite != stird:
+                    sprite.set_speed_boost(speed_boost)
         
         sprites.update()
 
-        if pg.sprite.spritecollide(stird, professors, False):
-            print("Touching prof!")
+        for prof in pg.sprite.spritecollide(stird, professors, dokill=False):
+            if prof.has_hit == False:
+                stird.damage(prof.get_damage())
+                prof.has_hit = True
+            
+            if stird.get_hp() == 0:
+                run = False
+
+        if pg.sprite.spritecollide(stird, coffees, dokill=True):
+            stird.heal(15)
+            for sprite in sprites:
+                if sprite != stird:
+                    sprite.set_speed_boost(SPEED_FAST_BOOST)
+            speed_boost_timer.start(FAST_BOOST_TIME)
+            speed_boost = SPEED_FAST_BOOST
+
 
         ##### DRAWING #####
         screen.blit(background, (0, 0))
         sprites.draw(screen)
+        hb.draw(screen, stird.get_hp())
         pg.display.flip()
 
         clock.tick(FPS)
