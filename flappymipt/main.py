@@ -4,8 +4,8 @@ from random import randint, choices, choice
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_CAPTION, SCREEN_BACKGROUND
 from src.settings import FPS
 from src.settings import MOBS_MIN_SPAWN_TIME, MOBS_MAX_SPAWN_TIME, MOBS_DELAY_SPAWN_TIME
-from src.settings import PROF_PROB, COFFEE_PROB
-from src.settings import PROFS_TYPES
+from src.settings import PROF_PROB, COFFEE_PROB, BOTTLE_PROB
+from src.settings import PROFS_TYPES, BOTTLES_IMAGES
 from src.settings import MAX_HP
 
 from src.settings import SPEED_FAST_BOOST, SPEED_SLOW_BOOST, FAST_BOOST_TIME, SLOW_BOOST_TIME
@@ -16,6 +16,7 @@ from src.healthbar import Healthbar
 from src.sprites.stird import Stird
 from src.sprites.professor import Professor
 from src.sprites.coffee import Coffee
+from src.sprites.bottles import Bottle
 
 
 ##### MAIN #####
@@ -40,10 +41,11 @@ def main():
     sprites = pg.sprite.Group()
     professors = pg.sprite.Group() #it's needed to handle collisions with professors!
     coffees = pg.sprite.Group() #it's needed to handle collisions with coffes!
+    bottles = pg.sprite.Group()
 
-    mobs = [Professor, Coffee]
-    groups = [professors, coffees]
-    weights = [PROF_PROB, COFFEE_PROB]
+    mobs = [Bottle, Professor, Coffee]
+    groups = [bottles, professors, coffees]
+    weights = [BOTTLE_PROB, PROF_PROB, COFFEE_PROB]
 
     stird = Stird()
     sprites.add(stird)
@@ -73,6 +75,8 @@ def main():
 
             if mobs[mob_ind] is Professor:
                 mob = mobs[mob_ind](*choice(PROFS_TYPES))
+            elif mobs[mob_ind] is Bottle:
+                mob = mobs[mob_ind](choice(BOTTLES_IMAGES))
             else:
                 mob = mobs[mob_ind]()
             mob.set_speed_boost(speed_boost)
