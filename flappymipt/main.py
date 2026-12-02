@@ -75,17 +75,18 @@ def main():
                 mob = mobs[mob_ind](*choice(PROFS_TYPES))
             else:
                 mob = mobs[mob_ind]()
-
-            if speed_boost != 0:
-                if speed_boost_timer.ready():
-                    speed_boost = 0
-                else:
-                    mob.set_speed_boost(speed_boost)
+            mob.set_speed_boost(speed_boost)
 
             sprites.add(mob)
             groups[mob_ind].add(mob)
         
             mobs_spawn_timer.start(randint(MOBS_MIN_SPAWN_TIME, MOBS_MAX_SPAWN_TIME))
+
+        if speed_boost_timer.ready():
+            speed_boost = 0
+            for sprite in sprites:
+                if sprite != stird:
+                    sprite.set_speed_boost(speed_boost)
         
         sprites.update()
 
