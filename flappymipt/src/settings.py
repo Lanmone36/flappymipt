@@ -45,11 +45,19 @@ COFFEE_SPEED = 5
 COFFEE_SCALE = (25, 40)
 
 ##### BOTTLES SETTINGS #####
-BOTTLES_IMAGE = "flappymipt/src/assets/..."
+BOTTLES_IMAGES = (
+    "flappymipt/src/assets/bottle1.png", 
+    "flappymipt/src/assets/bottle2.png",
+    "flappymipt/src/assets/bottle3.png",
+    "flappymipt/src/assets/bottle4.png"
+    )
 
 BOTTLES_WIDTH = 50
 MAX_BOTTLES_HEIGHT = 100
 MIN_BOTTLE_HEIGHT = 80
+
+BOTTLE_PROB = 120
+BOTTLE_SPEED = 5
 
 
 ##### MOBS SETTINGS #####

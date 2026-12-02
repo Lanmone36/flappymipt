@@ -2,6 +2,7 @@ import pygame as pg
 
 from src.settings import SCREEN_WIDTH, SCREEN_HEIGHT
 from src.settings import MOBS_X_GAP
+from src.settings import BOTTLE_SPEED
 
 class Bottle(pg.sprite.Sprite):
 
@@ -9,7 +10,7 @@ class Bottle(pg.sprite.Sprite):
         super().__init__()
         
         raw_image = pg.image.load(img_path).convert_alpha()
-        self.image = pg.transform.scale(raw_image, (30, 70))
+        self.image = pg.transform.scale(raw_image, (80, 250))
 
         self.rect = self.image.get_rect()
         self.speed = 5
@@ -17,8 +18,17 @@ class Bottle(pg.sprite.Sprite):
         self.rect.bottom = SCREEN_HEIGHT
         self.rect.left = SCREEN_WIDTH + MOBS_X_GAP
 
+        self.speed_boost = 0
+
     def update(self):
         self.rect.x -= self.speed
 
         if self.rect.right <= 0: #going off-screen
             self.kill() #cleaning up resources
+
+    def speed_update(self):
+        self.speed = BOTTLE_SPEED + self.speed_boost
+    
+    def set_speed_boost(self, boost):
+        self.speed_boost = boost
+        self.speed_update()
