@@ -33,8 +33,11 @@ class Stird(pg.sprite.Sprite):
 
     def update(self):
         self.rect.y += self.speed
-        if self.rect.top < 0 or self.rect.bottom > SCREEN_HEIGHT:
+        if self.rect.top < 0:
             self.rect.top = 0
+            self.speed = 0
+        if self.rect.bottom >= SCREEN_HEIGHT:
+            self.rect.bottom = SCREEN_HEIGHT
             self.speed = 0
 
         self.speed = min(self.speed + GRAVITY_BOOST, MAX_SPEED)
