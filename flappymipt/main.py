@@ -12,6 +12,7 @@ from src.settings import SPEED_FAST_BOOST, SPEED_SLOW_BOOST, FAST_BOOST_TIME, SL
 
 from src.timer import Timer
 from src.healthbar import Healthbar
+from src.counter import Counter
 
 from src.sprites.stird import Stird
 from src.sprites.professor import Professor
@@ -36,6 +37,10 @@ def main():
 
     clock = pg.time.Clock()
     hb = Healthbar(MAX_HP)
+    counter = Counter()
+
+
+    start_ticks = pg.time.get_ticks()
 
     ##### SPRITES #####
     sprites = pg.sprite.Group()
@@ -93,6 +98,7 @@ def main():
                     sprite.set_speed_boost(speed_boost)
         
         sprites.update()
+        counter.set_score((pg.time.get_ticks() - start_ticks)//1000)
 
         for prof in pg.sprite.spritecollide(stird, professors, dokill=False):
             if prof.has_hit == False:
@@ -101,6 +107,12 @@ def main():
             
             if stird.get_hp() == 0:
                 run = False
+
+            for sprite in sprites:
+                if sprite != stird:
+                    sprite.set_speed_boost(SPEED_SLOW_BOOST)
+            speed_boost_timer.start(SLOW_BOOST_TIME)
+            speed_boost = SPEED_SLOW_BOOST
 
         if pg.sprite.spritecollide(stird, coffees, True, pg.sprite.collide_mask):
             stird.heal(15)
@@ -118,6 +130,7 @@ def main():
         screen.blit(background, (0, 0))
         sprites.draw(screen)
         hb.draw(screen, stird.get_hp())
+        screen.blit(*counter.get_score())
         pg.display.flip()
 
         clock.tick(FPS)
